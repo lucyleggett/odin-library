@@ -92,6 +92,7 @@ h1, h2, h3, h4, h5, h6 {
     height: 30px;
     width: 30px;
     justify-self: right;
+    text-align: center;
 }
 
 .new-book-form {
@@ -108,6 +109,10 @@ h1, h2, h3, h4, h5, h6 {
     align-items: flex-start;
     justify-content: flex-start;
     width: 100%;
+}
+
+.legacy-form-row {
+    border: none;
 }
 
 div > label {
