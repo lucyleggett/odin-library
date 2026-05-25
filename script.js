@@ -8,7 +8,6 @@ function Book(title, author, pages, read) {
     this.author = author;
     this.pages = pages;
     this.read = read;
-    this.id = crypto.randomUUID();
 }
 
 const book1 = new Book("A Game of Thrones", "George R. R. Martin", 694, "Not read yet");
@@ -20,7 +19,8 @@ function addBookToLibrary(title, author, pages, read) {
         title: title,
         author: author,
         pages: pages,
-        read: read
+        read: read,
+        id: crypto.randomUUID();
     }
     myLibrary.push(book);
 }
