@@ -3,11 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>My Library</title>
     <script src="script.js" defer></script>
     <link href="stylesheet" src="style.css">
 </head>
 <body>
+    <button class="new-book-btn">Add new book</button>
+    <div class="sidebar">
+        <button class="close-btn">x</button>
+        <form action="" method="get" class="new-book-form">
+            <div class="form-row">
+                <label for="book-title">Title</label>
+                <input id="book-title" name="book-title" type="text"/>
+            </div>
+            <div class="form-row">
+                <label for="book-author">Author</label>
+                <input id="book-author" name="book-author" type="text"/>
+            </div>
+            <div class="form-row">
+                <label for="book-pages">Number of pages</label>
+                <input id="book-pages" name="book-pages" type="tel"/>
+            </div>
+            <fieldset class="form-row">
+                <legend>Status</legend>
+                <input id="book-read-1" 
+                       name="book-read"
+                       type="radio"
+                       value="book-is-read"/>
+                <label for="book-read-1" class="radio-label">Already read it</label>
+                <input id="book-read-2" 
+                       name="book-read"
+                       type="radio"
+                       value="book-not-read"/>
+                <label for="book-read-2" class="radio-label">Not read yet</label>
+                <input id="book-read-3" 
+                       name="book-read"
+                       type="radio"
+                       value="book-to-reread"/>
+                <label for="book-read-3" class="radio-label">Planning to reread</label>
+            </fieldset>            
+        </form>
+    </div>
     <div class="book-container"></div>
 </body>
 </html>
