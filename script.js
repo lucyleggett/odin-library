@@ -8,26 +8,17 @@ function Book(title, author, pages, read) {
     this.author = author;
     this.pages = pages;
     this.read = read;
+    this.id = crypto.randomUUID();
 }
 
 function addBookToLibrary(title, author, pages, read) {
-    const book = {
-        title: title,
-        author: author,
-        pages: pages,
-        read: read,
-        _id: crypto.randomUUID(),
-    }
+    const book = new Book(title, author, pages, read);
     myLibrary.push(book);
 }
 
-const book1 = new Book("A Game of Thrones", "George R. R. Martin", 694, "Not read yet");
-const book2 = new Book("Thursday Murder Club", "Richard Osman", 384, "Read");
-const book3 = new Book("Anxious People", "Frederik Backman", 352, "Not read yet");
-
-addBookToLibrary(book1.title, book1.author, book1.pages, book1.read);
-addBookToLibrary(book2.title, book2.author, book2.pages, book2.read);
-addBookToLibrary(book3.title, book3.author, book3.pages, book3.read);
+addBookToLibrary("A Game of Thrones", "George R. R. Martin", 694, "Not read yet");
+addBookToLibrary("Thursday Murder Club", "Richard Osman", 384, "Read");
+addBookToLibrary("Anxious People", "Frederik Backman", 352, "Not read yet");
 
 function displayBooks(myLibrary) {
     const bookContainer = document.querySelector(".book-container");
@@ -51,3 +42,5 @@ function displayBooks(myLibrary) {
     }
     bookContainer.appendChild(fragment);
 };
+
+displayBooks(myLibrary);
