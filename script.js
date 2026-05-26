@@ -48,8 +48,22 @@ function displayBooks(myLibrary) {
     bookContainer.prepend(fragment);
 };
 
-submitBtn = document.querySelector(".submit");
+const sidebar = document.querySelector(".sidebar");
+const container = document.querySelector(".container");
 
+const closeBtn = document.querySelector(".close-btn");
+closeBtn.addEventListener("click", function (event) {
+    container.classList.remove("active");
+    sidebar.classList.remove("active");
+})
+
+const newBookBtn = document.querySelector(".new-book-btn");
+newBookBtn.addEventListener("click", function (event) {
+    container.classList.add("active");
+    sidebar.classList.add("active");
+})
+
+submitBtn = document.querySelector(".submit");
 submitBtn.addEventListener("click", function (event) {
     event.preventDefault();
     title = document.getElementById("book-title").value;
