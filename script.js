@@ -43,4 +43,20 @@ function displayBooks(myLibrary) {
     bookContainer.appendChild(fragment);
 };
 
-displayBooks(myLibrary);
+submitBtn = document.querySelector(.submit);
+
+submitBtn.addEventListener("click", function (e) {
+    title = document.getElementById("book-title").value;
+    author = document.getElementById("book-author").value;
+    pages = document.getElementById("book-pages").value;
+
+    const radios = document.getElementsByName("book-read")
+    for (const radio of radios) {
+        if (radio.checked) {
+            read = radio.value;
+            break
+        }
+    }
+    addBookToLibrary(title, author, pages, read);
+    displayBooks(myLibrary);
+})
