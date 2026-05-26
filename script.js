@@ -9,6 +9,7 @@ function Book(title, author, pages, read) {
     this.pages = pages;
     this.read = read;
     this.id = crypto.randomUUID();
+    this.status = "new";
 }
 
 function addBookToLibrary(title, author, pages, read) {
@@ -16,47 +17,65 @@ function addBookToLibrary(title, author, pages, read) {
     myLibrary.push(book);
 }
 
-addBookToLibrary("A Game of Thrones", "George R. R. Martin", 694, "Not read yet");
-addBookToLibrary("Thursday Murder Club", "Richard Osman", 384, "Read");
-addBookToLibrary("Anxious People", "Frederik Backman", 352, "Not read yet");
+// addBookToLibrary("A Game of Thrones", "George R. R. Martin", 694, "Not read yet");
+// addBookToLibrary("Thursday Murder Club", "Richard Osman", 384, "Read");
+// addBookToLibrary("Anxious People", "Frederik Backman", 352, "Not read yet");
 
 function displayBooks(myLibrary) {
     const bookContainer = document.querySelector(".book-container");
     const fragment = document.createDocumentFragment();
 
     for (const item of myLibrary) {
-        const card = document.createElement("div");
-        card.classList.add("card");
+        if (item.status === "new") {
+            const card = document.createElement("div");
+            card.classList.add("card");
 
-       const cardTitle = document.createElement("h3");
-       cardTitle.textContent = item.title;
-       const cardAuthor = document.createElement("h4");
-       cardAuthor.textContent = item.author;
-       const cardPages = document.createElement("p");
-       cardPages.textContent = `${item.pages} pages`;
-       const cardRead = document.createElement("p");
-       cardRead.textContent = item.read;
+            const cardTitle = document.createElement("h3");
+            cardTitle.textContent = item.title;
+            const cardAuthor = document.createElement("h4");
+            cardAuthor.textContent = item.author;
+            const cardPages = document.createElement("p");
+            cardPages.textContent = `${item.pages} pages`;
+            const cardRead = document.createElement("p");
+            cardRead.textContent = item.read;
 
-       card.append(cardTitle, cardAuthor, cardPages, cardRead);
-       fragment.append(card);
+            card.append(cardTitle, cardAuthor, cardPages, cardRead);
+            fragment.append(card);
+
+            item.status = "existing";
+        }
     }
     bookContainer.appendChild(fragment);
 };
 
-submitBtn = document.querySelector(.submit);
+submitBtn = document.querySelector(".submit");
 
-submitBtn.addEventListener("click", function (e) {
+submitBtn.addEventListener("click", function (event) {
+    event.preventDefault();
     title = document.getElementById("book-title").value;
     author = document.getElementById("book-author").value;
     pages = document.getElementById("book-pages").value;
 
-    const radios = document.getElementsByName("book-read")
+    const radios = document.getElementsByName("book-read");
+
     for (const radio of radios) {
         if (radio.checked) {
-            read = radio.value;
-            break
+            const selectedValue = radio.value;
+            if (selectedValue === "book-is-read") {
+                read = "Read";
+            } else if (selectedValue === "book-not-read") {
+                read = "Not read yet";
+            } else if (selectedValue === "book-to-reread") {
+                read = "Planning to reread";
+            }
         }
     }
     addBookToLibrary(title, author, pages, read);
     displayBooks(myLibrary);
+    clearForm();
 })
+
+function clearForm() {
+    const form = document.querySelector(".new-book-form");
+    form.reset();
+}
