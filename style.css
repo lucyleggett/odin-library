@@ -125,19 +125,30 @@ h1, h2, h3, h4, h5, h6 {
 
 .legacy-form-row {
     border: none;
+    padding: 0;
 }
 
-div > label {
+.radio-row {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.radio-row input {
+    margin-right: 5px;
+}
+
+div > label:not(.radio-label) {
     display: flex;
     flex-grow: 1;
     margin-bottom: 5px;
 }
 
-div > label, legend {
+div > label:not(.radio-label), legend {
     font-weight: var(--fw-bold);
 }
 
-input {
+input:not([type="radio"]):not([type="checkbox"]) {
     width: 100%;
 }
 

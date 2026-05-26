@@ -29,21 +29,27 @@
                 </div>
                 <fieldset class="legacy-form-row">
                     <legend>Status</legend>
-                    <input id="book-read-1"
-                           name="book-read"
-                           type="radio"
-                           value="book-is-read"/>
-                    <label for="book-read-1" class="radio-label">Already read it</label>
-                    <input id="book-read-2"
-                           name="book-read"
-                           type="radio"
-                           value="book-not-read"/>
-                    <label for="book-read-2" class="radio-label">Not read yet</label>
-                    <input id="book-read-3"
-                           name="book-read"
-                           type="radio"
-                           value="book-to-reread"/>
-                    <label for="book-read-3" class="radio-label">Planning to reread</label>
+                    <div class="radio-row">
+                        <input id="book-read-1"
+                               name="book-read"
+                               type="radio"
+                               value="book-is-read"/>
+                        <label for="book-read-1" class="radio-label">Already read it</label>
+                    </div>
+                    <div class="radio-row">
+                        <input id="book-read-2"
+                               name="book-read"
+                               type="radio"
+                               value="book-not-read"/>
+                        <label for="book-read-2" class="radio-label">Not read yet</label>
+                    </div>
+                    <div class="radio-row">
+                        <input id="book-read-3"
+                               name="book-read"
+                               type="radio"
+                               value="book-to-reread"/>
+                        <label for="book-read-3" class="radio-label">Planning to reread</label>
+                    </div>
                 </fieldset>
                 <button class="submit" type="submit">Add book</button>
             </form>
