@@ -66,7 +66,8 @@ h1, h2, h3, h4, h5, h6 {
 
     --gap-standard: 20px;
     --padding-standard: clamp(10px, 2vw, 15px);
-    --padding-large: clamp(20px, 3vw, 30px)
+    --padding-large: clamp(20px, 3vw, 30px);
+    --padding-card: 40px;
 }
 
 * {
@@ -150,13 +151,15 @@ input {
 .book-container {
     display: grid;
     grid-area: 2 / 1 / 3 / 2;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    grid-auto-rows: 200px;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 300px));
+    grid-auto-rows: 300px;
     gap: var(--gap-standard);
     overflow: auto;
 }
 
 div.card {
-    background-image: url(images/safwan-thottoli-ZOjLtBNuY2E-unsplash.jpg);
-    padding: var(--padding-standard);
+    box-sizing: content-box;
+    background-image: url(images/book-svgrepo-com.svg);
+    background-repeat: no-repeat;
+    padding: var(--padding-card) 73px var(--padding-card) var(--padding-card);
 }
