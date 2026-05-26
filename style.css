@@ -68,6 +68,10 @@ h1, h2, h3, h4, h5, h6 {
     --padding-standard: clamp(10px, 2vw, 15px);
     --padding-large: clamp(20px, 3vw, 30px);
     --padding-card: 40px;
+
+    --clr-primary: ;
+    --clr-accent: pink;
+    --clr-neutral: ;
 }
 
 * {
@@ -150,6 +154,10 @@ div > label:not(.radio-label), legend {
 
 input:not([type="radio"]):not([type="checkbox"]) {
     width: 100%;
+    background-color: var(--clr-accent);
+    border: 1px solid transparent;
+    border-radius: 15px;
+    padding: 2px 5px;
 }
 
 .new-book-form > div:nth-child(1) {grid-area: 1 / 1 / 2 / 2;}
