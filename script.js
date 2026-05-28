@@ -1,6 +1,6 @@
 const myLibrary = [];
 
-function Book(title, author, pages, read) {
+function Book(title, author, pages, read, readClass) {
     if (!new.target) {
         throw Error("You must use the 'new' operator to call the constructor");
     }
@@ -8,12 +8,13 @@ function Book(title, author, pages, read) {
     this.author = author;
     this.pages = pages;
     this.read = read;
+    this.readClass = readClass;
     this.id = crypto.randomUUID();
     this.status = "new";
 }
 
-function addBookToLibrary(title, author, pages, read) {
-    const book = new Book(title, author, pages, read);
+function addBookToLibrary(title, author, pages, read, readClass) {
+    const book = new Book(title, author, pages, read, readClass);
     myLibrary.push(book);
 }
 
@@ -21,8 +22,6 @@ addBookToLibrary("A Game of Thrones", "George R. R. Martin", 694, "Not read yet"
 addBookToLibrary("Thursday Murder Club", "Richard Osman", 384, "Read");
 addBookToLibrary("Anxious People", "Frederik Backman", 352, "Not read yet");
 
-const cardRead = document.createElement("p");
-cardRead.classList.add("read");
 
 function displayBooks(myLibrary) {
     const bookContainer = document.querySelector(".book-container");
@@ -40,9 +39,14 @@ function displayBooks(myLibrary) {
             const cardPages = document.createElement("p");
             cardPages.classList.add("pages");
             cardPages.textContent = `${item.pages} pages`;
+            const cardRead = document.createElement("p");
+            cardRead.classList.add("read", item.readClass);
             cardRead.textContent = item.read;
+            const readBubble = document.createElement("div");
+            readBubble.classList.add("read-bubble");
+            readBubble.append(cardRead);
 
-            card.append(cardTitle, cardAuthor, cardPages, cardRead);
+            card.append(readBubble, cardTitle, cardAuthor, cardPages);
             fragment.append(card);
 
             item.status = "existing";
@@ -79,15 +83,15 @@ submitBtn.addEventListener("click", function (event) {
         if (radio.checked) {
             const selectedValue = radio.value;
             if (selectedValue === "book-is-read") {
-                read = "Read";
-                cardRead.classList.add("read","yes");
+                read = "read";
+                readClass = "yes";
             } else if (selectedValue === "book-not-read") {
-                read = "Not read yet";
-                cardRead.classList.add("read","no");
+                read = "TBR";
+                readClass = "no";
             }
         }
     }
-    addBookToLibrary(title, author, pages, read);
+    addBookToLibrary(title, author, pages, read, readClass);
     displayBooks(myLibrary);
     clearForm();
 })
