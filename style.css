@@ -92,6 +92,14 @@ h3 {
     font-style: italic;
 }
 
+p.read {
+    align-self: self-end;
+}
+
+p.read.yes { color: green; }
+p.read.no { color: red; }
+p.read.again {color: orange; }
+
 .container {
     display: grid;
     grid-template-columns: 0px 1fr;

@@ -21,6 +21,8 @@ addBookToLibrary("A Game of Thrones", "George R. R. Martin", 694, "Not read yet"
 addBookToLibrary("Thursday Murder Club", "Richard Osman", 384, "Read");
 addBookToLibrary("Anxious People", "Frederik Backman", 352, "Not read yet");
 
+const cardRead = document.createElement("p");
+
 function displayBooks(myLibrary) {
     const bookContainer = document.querySelector(".book-container");
     const fragment = document.createDocumentFragment();
@@ -35,8 +37,9 @@ function displayBooks(myLibrary) {
             const cardAuthor = document.createElement("h4");
             cardAuthor.textContent = item.author;
             const cardPages = document.createElement("p");
+            cardPages.classList.add("pages");
             cardPages.textContent = `${item.pages} pages`;
-            const cardRead = document.createElement("p");
+            cardPages.classList.add("read");
             cardRead.textContent = item.read;
 
             card.append(cardTitle, cardAuthor, cardPages, cardRead);
@@ -77,10 +80,13 @@ submitBtn.addEventListener("click", function (event) {
             const selectedValue = radio.value;
             if (selectedValue === "book-is-read") {
                 read = "Read";
+                cardRead.classList.add("read","yes");
             } else if (selectedValue === "book-not-read") {
                 read = "Not read yet";
+                cardRead.classList.add("read","no");
             } else if (selectedValue === "book-to-reread") {
                 read = "Planning to reread";
+                cardRead.classList.add("read","again");
             }
         }
     }
