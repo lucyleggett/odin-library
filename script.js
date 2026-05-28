@@ -22,6 +22,7 @@ addBookToLibrary("Thursday Murder Club", "Richard Osman", 384, "Read");
 addBookToLibrary("Anxious People", "Frederik Backman", 352, "Not read yet");
 
 const cardRead = document.createElement("p");
+cardRead.classList.add("read");
 
 function displayBooks(myLibrary) {
     const bookContainer = document.querySelector(".book-container");
@@ -39,7 +40,6 @@ function displayBooks(myLibrary) {
             const cardPages = document.createElement("p");
             cardPages.classList.add("pages");
             cardPages.textContent = `${item.pages} pages`;
-            cardPages.classList.add("read");
             cardRead.textContent = item.read;
 
             card.append(cardTitle, cardAuthor, cardPages, cardRead);
