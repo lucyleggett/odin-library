@@ -226,7 +226,7 @@ button:not([class="close-btn"]) {
 
 div.card {
     display: grid;
-    grid-template-rows: auto 72px auto auto 50px;
+    grid-template-rows: auto 2fr 1fr 1fr 50px;
     background-image: url(images/book-svgrepo-com.svg);
     background-repeat: no-repeat;
     padding: 0px 45px var(--padding-card) var(--padding-card);
@@ -257,7 +257,6 @@ p.read {
     background-position: center;
     font-family: var(--ff-handdrawn);
     transform: rotate(-15deg);
-    box-shadow: box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
 }
 
 p.read.yes { background-image: url(images/seal-svgrepo-com-green.svg);}
@@ -273,4 +272,11 @@ p.read.no { background-image: url(images/seal-svgrepo-com-red.svg);}
 
 p.pages {
     grid-area: 4 / 1 / 5 / 2;
+    font-size: 14px;
+}
+
+.card h3,
+.card h4,
+p.pages {
+    padding-right: 30px;
 }
