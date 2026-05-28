@@ -18,11 +18,6 @@ function addBookToLibrary(title, author, pages, read, readClass) {
     myLibrary.push(book);
 }
 
-addBookToLibrary("A Game of Thrones", "George R. R. Martin", 694, "TBR");
-addBookToLibrary("Thursday Murder Club", "Richard Osman", 384, "read");
-addBookToLibrary("Anxious People", "Frederik Backman", 352, "TBR");
-
-
 function displayBooks(myLibrary) {
     const bookContainer = document.querySelector(".book-container");
     const fragment = document.createDocumentFragment();
