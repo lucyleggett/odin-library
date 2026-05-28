@@ -84,9 +84,6 @@ submitBtn.addEventListener("click", function (event) {
             } else if (selectedValue === "book-not-read") {
                 read = "Not read yet";
                 cardRead.classList.add("read","no");
-            } else if (selectedValue === "book-to-reread") {
-                read = "Planning to reread";
-                cardRead.classList.add("read","again");
             }
         }
     }

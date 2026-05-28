@@ -239,8 +239,6 @@ div.card {
     color: var(--clr-white);
 }
 
-
-
 p.read {
     grid-area: 1 / 1 / 2 / 2;
     display: flex;
