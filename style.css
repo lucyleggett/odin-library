@@ -216,6 +216,7 @@ input:not([type="radio"]):not([type="checkbox"]) {
     align-self: center;
     color: #1C453C;
     font-size: var(--fs-h1);
+    white-space: nowrap;
 }
 
 .navbar .left-section {
