@@ -1,97 +1,100 @@
-const myLibrary = [];
-
-function Book(title, author, pages, read, readClass) {
-    if (!new.target) {
-        throw Error("You must use the 'new' operator to call the constructor");
+class Book {
+    constructor(title, author, pages, read, readClass) {
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.read = read;
+        this.readClass = readClass;
+        this.id = crypto.randomUUID();
+        this.status = "new";
     }
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.read = read;
-    this.readClass = readClass;
-    this.id = crypto.randomUUID();
-    this.status = "new";
+
+    createCard() {
+        const card = document.createElement("div");
+        card.classList.add("card");
+        card.dataset.id = this.id;
+
+        const cardTitle = document.createElement("h3");
+        cardTitle.textContent = this.title;
+        const cardAuthor = document.createElement("h4");
+        cardAuthor.textContent = this.author;
+        const cardPages = document.createElement("p");
+        cardPages.classList.add("pages");
+        cardPages.textContent = `${this.pages} pages`;
+        const cardRead = document.createElement("p");
+        cardRead.classList.add("read", this.readClass);
+        cardRead.textContent = this.read;
+        const readBubble = document.createElement("div");
+        readBubble.classList.add("read-bubble");
+        readBubble.append(cardRead);
+
+        card.append(readBubble, cardTitle, cardAuthor, cardPages);
+        return card;
+    }
 }
 
-function addBookToLibrary(title, author, pages, read, readClass) {
-    const book = new Book(title, author, pages, read, readClass);
-    myLibrary.push(book);
-}
+function Library() {
+    const myLibrary = [];
 
-function displayBooks(myLibrary) {
-    const bookContainer = document.querySelector(".book-container");
-    const fragment = document.createDocumentFragment();
-
-    for (const item of myLibrary) {
-        if (item.status === "new") {
-            const card = document.createElement("div");
-            card.classList.add("card");
-
-            const cardTitle = document.createElement("h3");
-            cardTitle.textContent = item.title;
-            const cardAuthor = document.createElement("h4");
-            cardAuthor.textContent = item.author;
-            const cardPages = document.createElement("p");
-            cardPages.classList.add("pages");
-            cardPages.textContent = `${item.pages} pages`;
-            const cardRead = document.createElement("p");
-            cardRead.classList.add("read", item.readClass);
-            cardRead.textContent = item.read;
-            const readBubble = document.createElement("div");
-            readBubble.classList.add("read-bubble");
-            readBubble.append(cardRead);
-
-            card.append(readBubble, cardTitle, cardAuthor, cardPages);
-            fragment.append(card);
-
-            item.status = "existing";
-        }
+    const addBookToLibrary = (book) => {
+        myLibrary.push(book);
     }
-    bookContainer.prepend(fragment);
-};
 
-const sidebar = document.querySelector(".sidebar");
-const container = document.querySelector(".container");
+    const displayBooks = () => {
+        const bookContainer = document.querySelector(".book-container");
+        const fragment = document.createDocumentFragment();
 
-const closeBtn = document.querySelector(".close-btn");
-closeBtn.addEventListener("click", function (event) {
-    container.classList.remove("active");
-    sidebar.classList.remove("active");
-})
-
-const newBookBtn = document.querySelector(".new-book-btn");
-newBookBtn.addEventListener("click", function (event) {
-    container.classList.add("active");
-    sidebar.classList.add("active");
-})
-
-submitBtn = document.querySelector(".submit");
-submitBtn.addEventListener("click", function (event) {
-    event.preventDefault();
-    title = document.getElementById("book-title").value;
-    author = document.getElementById("book-author").value;
-    pages = document.getElementById("book-pages").value;
-
-    const radios = document.getElementsByName("book-read");
-
-    for (const radio of radios) {
-        if (radio.checked) {
-            const selectedValue = radio.value;
-            if (selectedValue === "book-is-read") {
-                read = "read";
-                readClass = "yes";
-            } else if (selectedValue === "book-not-read") {
-                read = "TBR";
-                readClass = "no";
+        for (const item of myLibrary) {
+            if (item.status === "new") {
+                fragment.append(item.createCard());
+                item.status = "existing";
             }
         }
+        bookContainer.prepend(fragment);
     }
-    addBookToLibrary(title, author, pages, read, readClass);
-    displayBooks(myLibrary);
-    clearForm();
-})
 
-function clearForm() {
-    const form = document.querySelector(".new-book-form");
-    form.reset();
+    const clearForm = () => {
+        document.querySelector(".new-book-form").reset();
+    }
+
+    const sidebar = document.querySelector(".sidebar");
+    const container = document.querySelector(".container");
+
+    document.querySelector(".close-btn").addEventListener("click", (event) => {
+        container.classList.remove("active");
+        sidebar.classList.remove("active");
+    })
+
+    document.querySelector(".new-book-btn").addEventListener("click", (event) => {
+        container.classList.add("active");
+        sidebar.classList.add("active");
+    })
+
+    document.querySelector(".submit").addEventListener("click", (event) => {
+        event.preventDefault();
+        const title = document.getElementById("book-title").value;
+        const author = document.getElementById("book-author").value;
+        const pages = document.getElementById("book-pages").value;
+        const radios = document.getElementsByName("book-read");
+
+        for (const radio of radios) {
+            if (radio.checked) {
+                const selectedValue = radio.value;
+                if (selectedValue === "book-is-read") {
+                    read = "read";
+                    readClass = "yes";
+                } else if (selectedValue === "book-not-read") {
+                    read = "TBR";
+                    readClass = "no";
+                }
+            }
+        }
+        
+        let book = new Book(title, author, pages, read, readClass);
+        addBookToLibrary(book);
+        displayBooks();
+        clearForm();
+    })
 }
+
+const library = Library();
