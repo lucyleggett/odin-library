@@ -16,15 +16,15 @@
             <form action="" method="get" class="new-book-form">
                 <div class="form-row">
                     <label for="book-title">Title</label>
-                    <input id="book-title" name="book-title" type="text"/>
+                    <input id="book-title" name="book-title" type="text" required/>
                 </div>
                 <div class="form-row">
                     <label for="book-author">Author</label>
-                    <input id="book-author" name="book-author" type="text"/>
+                    <input id="book-author" name="book-author" type="text" required/>
                 </div>
                 <div class="form-row">
                     <label for="book-pages">Number of pages</label>
-                    <input id="book-pages" name="book-pages" type="tel"/>
+                    <input id="book-pages" name="book-pages" type="tel" required/>
                 </div>
                 <fieldset class="legacy-form-row">
                     <legend>Status</legend>
@@ -32,14 +32,16 @@
                         <input id="book-read-1"
                                name="book-read"
                                type="radio"
-                               value="book-is-read"/>
+                               value="book-is-read"
+                               required/>
                         <label for="book-read-1" class="radio-label">Already read it</label>
                     </div>
                     <div class="radio-row">
                         <input id="book-read-2"
                                name="book-read"
                                type="radio"
-                               value="book-not-read"/>
+                               value="book-not-read"
+                               required/>
                         <label for="book-read-2" class="radio-label">Not read yet</label>
                     </div>
                 </fieldset>

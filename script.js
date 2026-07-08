@@ -70,12 +70,26 @@ function Library() {
         sidebar.classList.add("active");
     })
 
-    document.querySelector(".submit").addEventListener("click", (event) => {
+    const authorInput = document.getElementById("book-author");
+    authorInput.addEventListener("invalid", (event) => {
+        authorInput.setCustomValidity("");
+
+        if (authorInput.validity.valueMissing) {
+            authorInput.setCustomValidity("Please provide the author's name.")
+        }
+    })
+
+    const form = document.querySelector(".new-book-form");
+
+    form.addEventListener("submit", (event) => {
         event.preventDefault();
         const title = document.getElementById("book-title").value;
         const author = document.getElementById("book-author").value;
         const pages = document.getElementById("book-pages").value;
         const radios = document.getElementsByName("book-read");
+
+        let read = "";
+        let readClass = "";
 
         for (const radio of radios) {
             if (radio.checked) {
